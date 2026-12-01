@@ -1,45 +1,74 @@
-import app from "./app";
-import { Server } from "http";
-import { config } from "@/config/config";
-import database from "@/config/database";
-import redisClient from "@/config/redis";
-import { logger } from "@/utils/logger";
+﻿import productRoutes from "./routes/products";
 
-let server: Server | undefined;
-let shuttingDown = false;
+import express from "express";
+import mongoose from "mongoose";
+import { createClient } from "redis";
+import dotenv from "dotenv";
+import cors from "cors";
+import helmet from "helmet";
 
-async function shutdown(signal: string): Promise<void> {
-  if (shuttingDown) return;
-  shuttingDown = true;
-  logger.info(`Received ${signal}; shutting down`);
+dotenv.config();
 
-  // Stop accepting requests, then close external connections.
-  if (server) {
-    await new Promise<void>((resolve, reject) => {
-      server!.close((error?: Error) => (error ? reject(error) : resolve()));
-    });
-  }
-  await Promise.allSettled([database.close(), redisClient.close()]);
-}
+const app = express();
+const PORT = Number(process.env.PORT || 3001);
 
-async function start(): Promise<void> {
+app.use(helmet());
+app.use(cors({ origin: "http://localhost:3000" }));
+app.use(express.json());
+app.use("/api/products", productRoutes);
+
+const redis = createClient({
+  url: `redis://${process.env.REDIS_HOST || "127.0.0.1"}:${process.env.REDIS_PORT || "6379"}`,
+});
+
+redis.on("error", (error) => {
+  console.error("Redis error:", error);
+});
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "Welcome to AI-Powered E-Commerce API",
+    version: "1.0.0",
+  });
+});
+
+app.get("/health", (req, res) => {
+  const mongoReady = mongoose.connection.readyState === 1;
+  const redisReady = redis.isReady;
+  const healthy = mongoReady && redisReady;
+
+  res.status(healthy ? 200 : 503).json({
+    status: healthy ? "healthy" : "unhealthy",
+    mongodb: mongoReady ? "connected" : "disconnected",
+    redis: redisReady ? "connected" : "disconnected",
+  });
+});
+
+async function startServer() {
   try {
-    await database.connect();
-    server = app.listen(Number(config.port), () => {
-      logger.info(`Backend listening on port ${config.port}`);
+    await mongoose.connect(
+      process.env.MONGODB_URI ||
+        "mongodb://127.0.0.1:27017/ecommerce"
+    );
+
+    console.log("MongoDB connected successfully");
+
+    await redis.connect();
+
+    console.log("Redis connected successfully");
+
+    app.listen(PORT, "127.0.0.1", () => {
+      console.log(`Server running at http://localhost:${PORT}`);
     });
-    for (const signal of ["SIGINT", "SIGTERM"] as const) {
-      process.once(signal, () => {
-        shutdown(signal).then(() => process.exit(0)).catch((error) => {
-          logger.error("Shutdown failure", error);
-          process.exit(1);
-        });
-      });
-    }
   } catch (error) {
-    logger.error("Backend startup failed", error);
+    console.error("Server startup failed:", error);
+    await Promise.allSettled([
+      mongoose.disconnect(),
+      redis.isOpen ? redis.quit() : Promise.resolve(),
+    ]);
     process.exitCode = 1;
   }
 }
 
-void start();
+startServer();
+
