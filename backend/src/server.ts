@@ -1,4 +1,7 @@
-﻿import productRoutes from "./routes/products";
+﻿import authRoutes from "./routes/auth";
+import { authenticate } from "./middleware/authenticate";
+import User from "./models/User";
+import productRoutes from "./routes/products";
 
 import express from "express";
 import mongoose from "mongoose";
@@ -15,6 +18,31 @@ const PORT = Number(process.env.PORT || 3001);
 app.use(helmet());
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
+app.use("/api/auth", authRoutes);
+
+app.get("/api/auth/me", authenticate, async (req, res) => {
+  try {
+    const user = await User.findById(res.locals.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    res.json({
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      createdAt: user.createdAt
+    });
+  } catch {
+    res.status(500).json({
+      message: "Unable to fetch profile"
+    });
+  }
+});
 app.use("/api/products", productRoutes);
 
 const redis = createClient({
@@ -71,4 +99,5 @@ async function startServer() {
 }
 
 startServer();
+
 

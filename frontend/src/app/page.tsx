@@ -1,6 +1,6 @@
 ﻿"use client";
+import AccountButton from "../components/AccountButton";
 import Image from "next/image";
-
 import { useState, useEffect } from "react";
 import { ShoppingBag, Search, Heart, Sparkles, ArrowRight, Menu } from "lucide-react";
 
@@ -62,6 +62,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-5">
+            <AccountButton />
             <div className="flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2">
               <Search size={18} />
               <input
@@ -206,6 +207,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
