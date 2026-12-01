@@ -1,4 +1,5 @@
-﻿import authRoutes from "./routes/auth";
+﻿import orderRoutes from "./routes/orders";
+import authRoutes from "./routes/auth";
 import { authenticate } from "./middleware/authenticate";
 import User from "./models/User";
 import productRoutes from "./routes/products";
@@ -18,6 +19,7 @@ const PORT = Number(process.env.PORT || 3001);
 app.use(helmet());
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
+app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
 
 app.get("/api/auth/me", authenticate, async (req, res) => {
@@ -99,5 +101,6 @@ async function startServer() {
 }
 
 startServer();
+
 
 

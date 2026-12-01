@@ -209,30 +209,58 @@ export default function AccountPage() {
 
         </section>
 
-        <section className="grid sm:grid-cols-3 gap-5 mb-8">
+                <section className="grid sm:grid-cols-3 gap-5 mb-8">
 
-          {[
-            { title: "My orders", Icon: Package },
-            { title: "Wishlist", Icon: Heart },
-            { title: "Addresses", Icon: MapPin }
-          ].map(({ title, Icon }) => (
+          <Link
+            href="/orders"
+            className="group block bg-white rounded-2xl border border-gray-200 p-6 transition-all duration-300 hover:border-emerald-700 hover:shadow-lg hover:-translate-y-1"
+          >
+            <Package size={30} className="text-emerald-800 mb-4" />
 
-            <div
-              key={title}
-              className="bg-white rounded-2xl border border-gray-200 p-6"
-            >
-              <Icon size={30} className="text-emerald-800 mb-4" />
+            <h3 className="font-semibold text-lg">
+              My Orders
+            </h3>
 
-              <h3 className="font-semibold text-lg">
-                {title}
-              </h3>
+            <p className="text-gray-500 text-sm mt-2">
+              View your purchases, delivery details and order status.
+            </p>
 
-              <p className="text-gray-500 text-sm mt-2">
-                Coming soon
-              </p>
-            </div>
+            <p className="text-emerald-800 font-semibold text-sm mt-5 group-hover:underline">
+              View All Orders &rarr;
+            </p>
+          </Link>
 
-          ))}
+          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <Heart size={30} className="text-emerald-800 mb-4" />
+
+            <h3 className="font-semibold text-lg">
+              Wishlist
+            </h3>
+
+            <p className="text-gray-500 text-sm mt-2">
+              Save and manage your favourite products.
+            </p>
+
+            <p className="text-gray-400 text-xs mt-5">
+              Coming soon
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <MapPin size={30} className="text-emerald-800 mb-4" />
+
+            <h3 className="font-semibold text-lg">
+              Addresses
+            </h3>
+
+            <p className="text-gray-500 text-sm mt-2">
+              Manage your saved delivery addresses.
+            </p>
+
+            <p className="text-gray-400 text-xs mt-5">
+              Coming soon
+            </p>
+          </div>
 
         </section>
 
@@ -248,3 +276,4 @@ export default function AccountPage() {
     </main>
   );
 }
+

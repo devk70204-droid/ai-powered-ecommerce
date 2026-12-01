@@ -1,9 +1,11 @@
 ﻿"use client";
 import AccountButton from "../components/AccountButton";
+import { useCart } from "../context/CartContext";
+import CartButton from "../components/CartButton";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { ShoppingBag, Search, Heart, Sparkles, ArrowRight, Menu } from "lucide-react";
+import { Search, Heart, Sparkles, ArrowRight } from "lucide-react";
 
 type Product = {
   _id: string;
@@ -42,7 +44,7 @@ export default function Home() {
   }, []);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [cart, setCart] = useState<string[]>([]);
+  const { addToCart, ready } = useCart();
   const [wishlist, setWishlist] = useState<string[]>([]);
 
   const filtered = products.filter((p) =>
@@ -79,12 +81,7 @@ export default function Home() {
                 {wishlist.length}
               </span>
             </div>
-            <div className="relative">
-              <ShoppingBag size={23} />
-              <span className="absolute -right-2 -top-2 rounded-full bg-zinc-900 px-1.5 text-xs text-white">
-                {cart.length}
-              </span>
-            </div>
+            <CartButton />
           </div>
         </div>
       </header>
@@ -183,7 +180,7 @@ export default function Home() {
                   ₹{product.price.toLocaleString("en-IN")}
                 </p>
                 <button
-                  onClick={() => setCart((old) => [...old, product._id])}
+                  disabled={!ready || product.stock === 0} onClick={() => addToCart(product, 1)}
                   className="mt-4 w-full rounded-xl bg-zinc-900 py-3 text-sm font-medium text-white hover:bg-emerald-800"
                 >
                   Add to Cart
@@ -208,6 +205,8 @@ export default function Home() {
     </main>
   );
 }
+
+
 
 
 

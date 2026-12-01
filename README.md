@@ -19,3 +19,24 @@ See [docs/START-HERE.md](docs/START-HERE.md) for the current file inventory, loc
 ## Security
 
 Never commit real environment files, access tokens, payment credentials or JWT signing secrets. Use test-mode payments in development.
+
+## Phase 8 - Shopping Cart and Order Management
+
+Implemented:
+
+- Persistent shopping cart
+- Quantity and inventory management
+- Functional checkout
+- Demo Cash on Delivery
+- Transaction-based order creation
+- Duplicate order protection
+- Customer order history
+- Individual order details
+- Account dashboard integration
+- Order confirmation navigation
+
+See [Order Management Documentation](docs/ORDER-MANAGEMENT.md).
+
+The project remains under active development.
+AI recommendations, online payments, mobile applications,
+and production deployment are planned for later phases.

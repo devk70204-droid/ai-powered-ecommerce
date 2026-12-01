@@ -1,10 +1,13 @@
 ﻿"use client";
+import { Suspense } from "react";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import AccountButton from "../../../components/AccountButton";
+import { useCart } from "../../../context/CartContext";
+import CartButton from "../../../components/CartButton";
 import {
   ArrowLeft,
   ChevronRight,
@@ -37,13 +40,15 @@ const API =
 const money = (price: number) =>
   `₹${price.toLocaleString("en-IN")}`;
 
-export default function ProductDetailPage() {
+function ProductDetailPageContent() {
   const { id } = useParams<{ id: string }>();
 
   return <ProductDetails key={id} id={id} />;
 }
 
 function ProductDetails({ id }: { id: string }) {
+  const router = useRouter();
+  const { addToCart, items, ready } = useCart();
   const [product, setProduct] = useState<Product | null>(null);
   const [related, setRelated] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -151,9 +156,7 @@ function ProductDetails({ id }: { id: string }) {
 
           <div className="flex items-center gap-5">
             <AccountButton />
-            <Link href="/#products" aria-label="Browse products">
-              <ShoppingBag size={24} />
-            </Link>
+            <CartButton />
           </div>
         </div>
       </header>
@@ -339,10 +342,17 @@ function ProductDetails({ id }: { id: string }) {
 
                 <div className="flex gap-3">
                   <button
-                    disabled={product.stock === 0}
-                    onClick={() => setMessage(
-                      `Selected ${quantity} x ${product.name}. Cart integration is coming in Phase 8.`
-                    )}
+                    disabled={!ready || product.stock === 0}
+                    onClick={() => {
+  const existing = items.find(item => item._id === product._id);
+  const available = Math.max(0, product.stock - (existing?.quantity || 0));
+  if (quantity > available) {
+    setMessage(`Only ${available} more item(s) can be added.`);
+    return;
+  }
+  addToCart(product, quantity);
+  setMessage(`${quantity} item(s) added to your shopping bag.`);
+}}
                     className="flex flex-1 items-center justify-center gap-3 rounded-xl bg-[#182c26] py-4 font-semibold text-white hover:bg-emerald-900 disabled:opacity-40"
                   >
                     <ShoppingBag size={20} />
@@ -364,10 +374,17 @@ function ProductDetails({ id }: { id: string }) {
                 </div>
 
                 <button
-                  disabled={product.stock === 0}
-                  onClick={() => setMessage(
-                    "Checkout will be available in Phase 8."
-                  )}
+                  disabled={!ready || product.stock === 0}
+                  onClick={() => {
+  const existing = items.find(item => item._id === product._id);
+  const available = Math.max(0, product.stock - (existing?.quantity || 0));
+  if (quantity > available) {
+    setMessage(`Only ${available} more item(s) can be added.`);
+    return;
+  }
+  addToCart(product, quantity);
+  router.push("/cart");
+}}
                   className="mt-4 w-full rounded-xl border border-[#182c26] py-4 font-semibold text-[#182c26] hover:bg-emerald-50 disabled:opacity-40"
                 >
                   Buy Now
@@ -469,5 +486,18 @@ function ProductDetails({ id }: { id: string }) {
         <p className="mt-4">© 2026 Nexora</p>
       </footer>
     </main>
+  );
+}
+
+
+export default function ProductDetailPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#f7f7f5] p-10 text-center">
+        Loading product details...
+      </div>
+    }>
+      <ProductDetailPageContent />
+    </Suspense>
   );
 }
