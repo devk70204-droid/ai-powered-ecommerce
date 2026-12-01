@@ -1,6 +1,7 @@
 ﻿"use client";
 import AccountButton from "../components/AccountButton";
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { ShoppingBag, Search, Heart, Sparkles, ArrowRight, Menu } from "lucide-react";
 
@@ -132,7 +133,7 @@ export default function Home() {
           {filtered.map((product) => (
             <article key={product._id} className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="relative flex aspect-square overflow-hidden items-center justify-center bg-[#eaece8] text-7xl">
-                {product.image ? (
+                <Link href={`/products/${product._id}`} aria-label={`View ${product.name}`} className="absolute inset-0 flex items-center justify-center">{product.image ? (
   <Image
     src={product.image}
     alt={product.name}
@@ -142,7 +143,7 @@ export default function Home() {
   />
 ) : (
   <span>{product.emoji}</span>
-)}
+)}</Link>
                 <button
                   aria-label="Toggle wishlist"
                   onClick={() => setWishlist((old) =>
@@ -161,7 +162,7 @@ export default function Home() {
               </div>
               <div className="p-4">
                 <p className="text-xs text-zinc-500">{product.category}</p>
-                <h3 className="mt-1 font-semibold">{product.name}</h3>
+                <h3 className="mt-1 font-semibold"><Link href={`/products/${product._id}`} className="hover:text-emerald-800 hover:underline">{product.name}</Link></h3>
 <p className="mt-2 text-sm text-amber-600">
   ★ {product.rating.toFixed(1)} / 5
 </p>
@@ -207,6 +208,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
