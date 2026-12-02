@@ -1,4 +1,4 @@
-﻿import searchRoutes from "./routes/search";
+import searchRoutes from "./routes/search";
 import categoryRoutes from "./routes/categories";
 import orderRoutes from "./routes/orders";
 import authRoutes from "./routes/auth";
@@ -105,8 +105,3 @@ async function startServer() {
 }
 
 startServer();
-
-
-
-
-

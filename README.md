@@ -40,3 +40,18 @@ See [Order Management Documentation](docs/ORDER-MANAGEMENT.md).
 The project remains under active development.
 AI recommendations, online payments, mobile applications,
 and production deployment are planned for later phases.
+
+## Smart Search
+
+NEXORA includes an interactive product discovery system
+with live autocomplete and aggregate search analytics.
+
+- Product suggestions with images and prices
+- Debounced search requests
+- Recent search history
+- Trending search suggestions
+- Keyboard navigation
+- Relevance-based product ranking
+
+See [Smart Search Documentation](docs/SMART-SEARCH.md)
+for implementation details and API endpoints.

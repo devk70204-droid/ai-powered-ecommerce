@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import SmartSearch from "@/components/SmartSearch";
 
 import AccountButton from "../components/AccountButton";
@@ -610,14 +610,3 @@ export default function Home() {
     </main>
   );
 }
-
-
-
-
-
-
-
-
-
-
-

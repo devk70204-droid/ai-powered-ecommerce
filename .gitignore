@@ -32,3 +32,6 @@ backend/src/data/image-manifest-v1-backup.json
 frontend/public/products/image-review*.html
 backend/.env
 frontend/.env.local
+
+# SmartSearch backups
+*.search-backup
