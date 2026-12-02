@@ -1,4 +1,6 @@
 "use client";
+import ProductReviews from "../../../components/ProductReviews";
+
 import WishlistHeart from "../../../components/WishlistHeart";
 import WishlistButton from "../../../components/WishlistButton";
 
@@ -33,6 +35,7 @@ type Product = {
   emoji: string;
   image: string;
   rating: number;
+  reviewCount?: number;
   stock: number;
 };
 
@@ -256,10 +259,10 @@ function ProductDetails({ id }: { id: string }) {
                 <div className="mb-6 flex items-center gap-2">
                   <Star size={20} fill="#eab308" color="#eab308" />
                   <span className="font-semibold">
-                    {product.rating.toFixed(1)} / 5
+                    {product.reviewCount ? `${product.rating.toFixed(1)} / 5` : "Not rated yet"}
                   </span>
                   <span className="text-sm text-zinc-500">
-                    Product rating
+                    {product.reviewCount || 0} verified reviews
                   </span>
                 </div>
 
@@ -387,6 +390,22 @@ function ProductDetails({ id }: { id: string }) {
                 )}
               </div>
             </section>
+            <ProductReviews
+              key={product._id}
+              productId={product._id}
+              onRatingChange={summary => {
+                setProduct(current =>
+                  current && current._id === product._id
+                    ? {
+                        ...current,
+                        rating: summary.average,
+                        reviewCount: summary.total
+                      }
+                    : current
+                );
+              }}
+            />
+
 
             {related.length > 0 && (
               <section className="mt-20">

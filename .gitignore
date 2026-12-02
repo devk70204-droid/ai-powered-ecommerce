@@ -38,3 +38,6 @@ frontend/.env.local
 *.wishlist-backup
 frontend/src/app/wishlist-test/
 *.tsbuildinfo
+*.review-backup
+.review-test-fixtures.json
+.review-advanced-fixtures.json

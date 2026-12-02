@@ -72,3 +72,22 @@ NEXORA supports persistent customer wishlists with:
 
 See [Wishlist Architecture](docs/WISHLIST.md)
 for implementation details and known limitations.
+
+## Verified Product Reviews
+
+NEXORA includes a complete verified-purchase
+review and rating system featuring:
+
+- Genuine customer ratings
+- Delivered-order purchase verification
+- Review submission, editing and deletion
+- Interactive star rating selection
+- Rating distributions and average calculation
+- Filtering, sorting and pagination
+- Transactional product rating synchronization
+- Duplicate review prevention
+- Review ownership and privacy controls
+- Automated concurrent regression tests
+
+See [Review System Documentation](docs/REVIEWS.md)
+for architecture, API endpoints and limitations.

@@ -1,4 +1,4 @@
-﻿import mongoose from "mongoose";
+import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema(
   {
@@ -10,6 +10,7 @@ const productSchema = new mongoose.Schema(
     image: { type: String, default: "" },
     emoji: { type: String, default: "📦" },
     rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviewCount: { type: Number, default: 0, min: 0 },
     stock: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }
@@ -22,4 +23,3 @@ productSchema.index({ createdAt: -1 });
 productSchema.index({ name: 1 });
 
 export default mongoose.model("Product", productSchema);
-

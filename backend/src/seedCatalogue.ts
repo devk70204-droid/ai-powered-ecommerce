@@ -1,4 +1,4 @@
-﻿import mongoose from "mongoose";
+import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { z } from "zod";
 import path from "node:path";
@@ -77,6 +77,8 @@ async function main() {
         update: {
           $setOnInsert: {
             ...product,
+            rating: 0,
+            reviewCount: 0,
             createdAt: now,
             updatedAt: now
           }

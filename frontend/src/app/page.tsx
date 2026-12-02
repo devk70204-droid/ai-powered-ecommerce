@@ -22,6 +22,7 @@ type Product = {
   emoji: string;
   image: string;
   rating: number;
+  reviewCount?: number;
   stock: number;
 };
 
@@ -487,7 +488,9 @@ export default function Home() {
                 <p className="text-xs text-zinc-500">{product.category}</p>
                 <h3 className="mt-1 font-semibold"><Link href={`/products/${product._id}`} className="hover:text-emerald-800 hover:underline">{product.name}</Link></h3>
 <p className="mt-2 text-sm text-amber-600">
-  ★ {product.rating.toFixed(1)} / 5
+  {product.reviewCount
+    ? `★ ${product.rating.toFixed(1)} (${product.reviewCount})`
+    : "No reviews yet"}
 </p>
 <p className="mt-1 text-xs text-emerald-700">
   {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
