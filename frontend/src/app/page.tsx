@@ -1,4 +1,6 @@
 ﻿"use client";
+import SmartSearch from "@/components/SmartSearch";
+
 import AccountButton from "../components/AccountButton";
 import { useCart } from "../context/CartContext";
 import CartButton from "../components/CartButton";
@@ -222,12 +224,20 @@ export default function Home() {
             <AccountButton />
             <div className="flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2">
               <Search size={18} />
-              <input
-                placeholder="Search products..."
-                value={search}
-                onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-                className="w-28 bg-transparent text-sm outline-none sm:w-40"
-              />
+              <SmartSearch
+  value={search}
+  onChange={(term) => {
+    setSearch(term);
+    setPage(1);
+  }}
+  onSearch={(term) => {
+    setSearch(term);
+    setPage(1);
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth"
+    });
+  }}
+/>
             </div>
             <div className="relative">
               <Heart size={23} />
@@ -419,14 +429,20 @@ export default function Home() {
             <div className="mb-5 rounded-2xl border bg-white p-4">
               <div className="mb-4 flex items-center gap-3 rounded-xl bg-zinc-100 px-4 py-3">
                 <Search size={20} />
-                <input
-                  aria-label="Search product catalogue"
-                  value={search}
-                  maxLength={100}
-                  onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-                  placeholder="Search products, descriptions and categories..."
-                  className="w-full bg-transparent text-sm outline-none"
-                />
+                <SmartSearch
+  value={search}
+  onChange={(term) => {
+    setSearch(term);
+    setPage(1);
+  }}
+  onSearch={(term) => {
+    setSearch(term);
+    setPage(1);
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth"
+    });
+  }}
+/>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -594,6 +610,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 

@@ -1,4 +1,5 @@
-﻿import categoryRoutes from "./routes/categories";
+﻿import searchRoutes from "./routes/search";
+import categoryRoutes from "./routes/categories";
 import orderRoutes from "./routes/orders";
 import authRoutes from "./routes/auth";
 import { authenticate } from "./middleware/authenticate";
@@ -20,6 +21,7 @@ const PORT = Number(process.env.PORT || 3001);
 app.use(helmet());
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
+app.use("/api/search", searchRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
@@ -103,6 +105,7 @@ async function startServer() {
 }
 
 startServer();
+
 
 
 
