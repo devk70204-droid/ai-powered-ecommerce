@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+import WishlistHeart from "../../../components/WishlistHeart";
+import WishlistButton from "../../../components/WishlistButton";
+
 import { Suspense } from "react";
 
 import { useEffect, useState } from "react";
@@ -12,7 +15,6 @@ import {
   ArrowLeft,
   ChevronRight,
   ShoppingBag,
-  Heart,
   Minus,
   Plus,
   Star,
@@ -54,7 +56,6 @@ function ProductDetails({ id }: { id: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [wishlisted, setWishlisted] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -156,7 +157,7 @@ function ProductDetails({ id }: { id: string }) {
 
           <div className="flex items-center gap-5">
             <AccountButton />
-            <CartButton />
+            <WishlistButton /><CartButton />
           </div>
         </div>
       </header>
@@ -359,18 +360,7 @@ function ProductDetails({ id }: { id: string }) {
                     Add to Cart
                   </button>
 
-                  <button
-                    aria-label="Toggle wishlist"
-                    aria-pressed={wishlisted}
-                    onClick={() => setWishlisted(old => !old)}
-                    className="rounded-xl border border-zinc-300 bg-white px-5"
-                  >
-                    <Heart
-                      size={24}
-                      fill={wishlisted ? "#ef4444" : "none"}
-                      color={wishlisted ? "#ef4444" : "currentColor"}
-                    />
-                  </button>
+                  <WishlistHeart productId={product._id} size={24} className="rounded-xl border border-zinc-300 bg-white px-5 hover:border-red-400" />
                 </div>
 
                 <button

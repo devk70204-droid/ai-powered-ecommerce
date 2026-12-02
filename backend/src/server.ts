@@ -1,3 +1,4 @@
+import wishlistRoutes from "./routes/wishlist";
 import searchRoutes from "./routes/search";
 import categoryRoutes from "./routes/categories";
 import orderRoutes from "./routes/orders";
@@ -21,6 +22,7 @@ const PORT = Number(process.env.PORT || 3001);
 app.use(helmet());
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
+app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/search", searchRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/orders", orderRoutes);

@@ -35,3 +35,6 @@ frontend/.env.local
 
 # SmartSearch backups
 *.search-backup
+*.wishlist-backup
+frontend/src/app/wishlist-test/
+*.tsbuildinfo

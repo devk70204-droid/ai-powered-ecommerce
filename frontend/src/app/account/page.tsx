@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -241,9 +241,9 @@ export default function AccountPage() {
               Save and manage your favourite products.
             </p>
 
-            <p className="text-gray-400 text-xs mt-5">
-              Coming soon
-            </p>
+            <Link href="/wishlist" className="mt-5 inline-flex rounded-lg bg-[#103e30] px-4 py-2 text-sm font-semibold text-white">
+              View wishlist
+            </Link>
           </div>
 
           <div className="bg-white rounded-2xl border border-gray-200 p-6">
@@ -276,4 +276,3 @@ export default function AccountPage() {
     </main>
   );
 }
-

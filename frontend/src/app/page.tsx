@@ -1,4 +1,7 @@
 "use client";
+import WishlistHeart from "../components/WishlistHeart";
+import WishlistButton from "../components/WishlistButton";
+
 import SmartSearch from "@/components/SmartSearch";
 
 import AccountButton from "../components/AccountButton";
@@ -7,7 +10,7 @@ import CartButton from "../components/CartButton";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Search, Heart, Sparkles, ArrowRight } from "lucide-react";
+import { Search, Sparkles, ArrowRight } from "lucide-react";
 
 type Product = {
   _id: string;
@@ -118,7 +121,6 @@ export default function Home() {
   const [retry, setRetry] = useState(0);
 
   const { addToCart, ready } = useCart();
-  const [wishlist, setWishlist] = useState<string[]>([]);
 
   const invalidPrice =
     (minPrice !== "" && (!Number.isFinite(Number(minPrice)) || Number(minPrice) < 0)) ||
@@ -239,13 +241,9 @@ export default function Home() {
   }}
 />
             </div>
-            <div className="relative">
-              <Heart size={23} />
-              <span className="absolute -right-2 -top-2 rounded-full bg-zinc-900 px-1.5 text-xs text-white">
-                {wishlist.length}
-              </span>
-            </div>
-            <CartButton />
+            <WishlistButton />
+            
+<CartButton />
           </div>
         </div>
       </header>
@@ -483,21 +481,7 @@ export default function Home() {
 ) : (
   <span>{product.emoji}</span>
 )}</Link>
-                <button
-                  aria-label="Toggle wishlist"
-                  onClick={() => setWishlist((old) =>
-                    old.includes(product._id)
-                      ? old.filter((id) => id !== product._id)
-                      : [...old, product._id]
-                  )}
-                  className="absolute right-3 top-3 z-10 rounded-full bg-white p-2 shadow-md transition hover:scale-110"
-                >
-                  <Heart
-                    size={20}
-                    fill={wishlist.includes(product._id) ? "#ef4444" : "none"}
-                    color={wishlist.includes(product._id) ? "#ef4444" : "currentColor"}
-                  />
-                </button>
+                <WishlistHeart productId={product._id} size={20} className="absolute right-3 top-3 z-10 rounded-full bg-white p-2 shadow-md hover:scale-110" />
               </div>
               <div className="p-4">
                 <p className="text-xs text-zinc-500">{product.category}</p>

@@ -55,3 +55,20 @@ with live autocomplete and aggregate search analytics.
 
 See [Smart Search Documentation](docs/SMART-SEARCH.md)
 for implementation details and API endpoints.
+
+## Persistent Wishlist
+
+NEXORA supports persistent customer wishlists with:
+
+- Guest localStorage persistence
+- MongoDB-backed authenticated wishlists
+- Automatic guest-to-account merging
+- Account isolation and duplicate prevention
+- Synchronized product heart buttons
+- Live wishlist navigation count
+- Responsive wishlist page
+- Direct shopping cart integration
+- JWT-protected and rate-limited API endpoints
+
+See [Wishlist Architecture](docs/WISHLIST.md)
+for implementation details and known limitations.
