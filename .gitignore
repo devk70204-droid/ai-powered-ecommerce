@@ -24,3 +24,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+backups/
+*.category-backup
+*.local-backup
+backend/src/data/approved-images*.json
+backend/src/data/image-manifest-v1-backup.json
+frontend/public/products/image-review*.html
+backend/.env
+frontend/.env.local
